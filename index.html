@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="az">
+<head>
+<meta charset="UTF-8">
+<title>Zehra Surprise</title>
+<style>
+body{
+    margin:0;
+    background:black;
+    color:white;
+    font-family:Arial, sans-serif;
+    overflow:hidden;
+}
+a {
+    text-decoration: none;
+}
+
+#intro{
+    position:fixed;
+    inset:0;
+    background:black;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    flex-direction:column;
+    z-index:10;
+}
+
+#intro h1{
+    font-size:50px;
+    animation: blink 1.5s infinite;
+}
+
+#intro button{
+    margin-top:30px;
+    padding:15px 40px;
+    font-size:22px;
+    border:none;
+    border-radius:25px;
+    background:#ff2e63;
+    color:white;
+    cursor:pointer;
+}
+
+@keyframes blink{
+    0%{opacity:1;}
+    50%{opacity:0.3;}
+    100%{opacity:1;}
+}
+
+#scene{
+    display:none;
+    height:100vh;
+    background: radial-gradient(circle,#1a1a1a,#000);
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    flex-direction:column;
+    text-align:center;
+}
+
+#scene h1{
+    font-size:65px;
+}
+
+#scene p{
+    font-size:26px;
+}
+
+.star{
+    position:absolute;
+    width:2px;
+    height:2px;
+    background:white;
+    animation: star 5s linear infinite;
+}
+
+@keyframes star{
+    from{transform:translateY(100vh);}
+    to{transform:translateY(-10vh);}
+}
+</style>
+</head>
+
+<body>
+
+<div id="intro">
+    <h1>Zehra üçün sürpriz...</h1>
+    <button id="startBtn">Başlat</button>
+</div>
+
+<div id="scene">
+    <h1>🎉 Zehra 🎉</h1>
+    <p>Ad günün mübarək ✨</p>
+    <p>Bu gün sənin günündür <a href="https://itszakooo.github.io/zehra2/">❤️</a></p>
+</div>
+
+<audio id="music">
+    <source src="mahni.mp3" type="audio/mpeg">
+</audio>
+
+<script>
+let started=false;
+
+document.getElementById("startBtn").onclick=function(){
+    if(started) return;
+    started=true;
+
+    document.getElementById("intro").style.display="none";
+    document.getElementById("scene").style.display="flex";
+    document.getElementById("music").play();
+
+    for(let i=0;i<120;i++){
+        let s=document.createElement("div");
+        s.className="star";
+        s.style.left=Math.random()*100+"vw";
+        s.style.animationDuration=(2+Math.random()*4)+"s";
+        document.body.appendChild(s);
+    }
+}
+</script>
+
+</body>
+</html>
